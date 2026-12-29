@@ -61,9 +61,17 @@ Click by card, never by position, because cards move after every play:
 - In play: `.active-you`, `.bench-you`, `.active-opp` or `.bench-opp`, then `[data-card-id="…"]`
 - Buttons and attacks: the option's `selector`, at its `index`
 
-Use the browser's click tool with these selectors. If it takes only coordinates, click in a page script: `document.querySelector('…').click()`.
+**Click, wait and look in one page script.** Decide the next click only after reading the result:
 
-**One click, wait a second, then `look`, all in one step if your tools allow.** Decide the next click only after reading it. The site often finishes a step by itself, so a second click made on a guess lands on something else:
+```js
+document.querySelectorAll('.hand [data-card-id="Card-13"]')[0].click();
+await new Promise((r) => setTimeout(r, 1000));
+look({ ai: "player2" }); // return this
+```
+
+Do not use a click tool that sends back the page after each click, as Playwright's `browser_click` does. That copy can hold the player's hand. If your page scripts are read-only, as in Codex's built-in browser, click with a locator that returns nothing, then run `look`.
+
+The site often finishes a step by itself, so a second click made on a guess lands on something else:
 
 - A search closes by itself once the most cards are picked.
 - With one legal target, evolving, attaching and attacking happen on the first click. Clicking that Pokémon again uses its Ability.

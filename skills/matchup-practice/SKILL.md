@@ -25,7 +25,7 @@ The player and you share one browser, and the page holds both hands. A practice 
 
 **During a game, read the page only through [scripts/look.js](scripts/look.js).** It leaves out the player's hand, Prizes and deck, and gives you no prompt while their side is showing.
 
-- That rules out screenshots, page text, page trees, "View Hand", the logs and your own scripts that read the page. An attack can flip the board to their hand before your next step, so a view that was safe one click ago may not be now.
+- That rules out screenshots, page text, page trees and click tools that return them, "View Hand", the logs and your own scripts that read the page. An attack can flip the board to their hand before your next step, so a view that was safe one click ago may not be now.
 - If `look` fails, stop and tell the player. Do not find another way in.
 - If you see hidden cards anyway, say so at once, name how it happened, and do not use them.
 - Open [scripts/record.js](scripts/record.js) only when the game is over. It refuses before then.
