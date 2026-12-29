@@ -29,7 +29,7 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 
 ## The helper
 
-`scripts/look.js` is one function, called with `{ ai: "player2" }`. It only reads.
+[../scripts/look.js](../scripts/look.js) is one function, called with `{ ai: "player2" }`. It only reads.
 
 - **Page scripts that can keep values** (Claude's browser tools, Playwright): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai: "player2" })`.
 - **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)({ ai: "player2" })`.
