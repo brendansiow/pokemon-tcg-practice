@@ -13,7 +13,7 @@
 
 ## Rules
 
-- **Fair play:** the AI never sees the player's hand, Prizes or deck order during a game. The helper refuses to show them, so this does not rest on care alone.
+- **Fair play:** the AI never sees the player's hand, Prizes or deck order during a game. The helper leaves them out unless the player asks for an open-hand game, so this does not rest on care alone.
 - **No coaching during a game** unless the player says "Coach me".
 - **Nothing private is bundled:** no personal guides or decklists. Knowledge comes from public sources at study time.
 - **Sources:** summarise in own words and link. No paid content, no sign-ins, no copied guides.
@@ -28,4 +28,4 @@ A game engine, Pokémon TCG Live, reviews of pasted logs, and accounts on tcgmas
 - **Separate study, play and review skills.** Easier to run alone, but each step needs the last one's notes, and people must learn three names.
 - **A server that plays the game.** More reliable clicks, but something to host and keep running.
 
-The page helper only reads. Codex's browser allows page scripts to read but not change a page, so clicks go through each app's own browser tools.
+The two page helpers only read. `look.js` is for during the game and `record.js` for after it. Clicks are separate, and must not use a tool that sends back the whole page, because that can show the player's hand.

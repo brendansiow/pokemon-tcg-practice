@@ -14,7 +14,7 @@
 
 ## Tasks
 
-- [ ] **1. Page helper.** `skills/matchup-practice/scripts/table.js`, one function `(command, options)`. `look` returns the board and the AI's own options; `record` returns the finished game. Tests in `tests/table.test.mjs` cover the review focus.
-- [ ] **2. Skill.** `SKILL.md` plus `references/` for study, rules, play and review.
-- [ ] **3. Packaging.** Manifests for Claude and Codex, README, licence. Both apps' own validators and installs pass.
-- [ ] **4. Trial.** A full game on tcgmasters.net using only the helper, and a review from its record. Then a run in Codex.
+- [x] **1. Page helper.** `skills/matchup-practice/scripts/look.js` returns the board and the AI's own options; `record.js` returns the finished game. Tests in `tests/scripts.test.mjs` cover the review focus.
+- [x] **2. Skill.** `SKILL.md` plus `references/` for study, rules, play and review.
+- [x] **3. Packaging.** Manifests for Claude and Codex, README, licence. Both apps' own validators and installs pass.
+- [x] **4. Trial.** A full game on tcgmasters.net using only the helper, and a review from its record. Then a run in Codex.
