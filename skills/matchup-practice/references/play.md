@@ -34,6 +34,7 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 [../scripts/look.js](../scripts/look.js) is one function, called with `{ ai: "player2" }`. It only reads.
 
 - **Page scripts that can keep values** (Claude's browser tools, Playwright): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai: "player2" })`.
+  Paste the code as plain text, exactly as it is in the file. Do not encode it (base64 or similar), because one mistyped character breaks it. If it fails, read the file again and paste it again before you give up.
 - **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)({ ai: "player2" })`.
 
 `look` returns:
