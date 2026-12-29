@@ -22,7 +22,7 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
    3 Fire Energy MEE 10
    ```
 
-3. Read both boxes back and check that each totals 60. Then click **Play**, wait two seconds, and call `look`.
+3. Check that the site supports every card, at `https://tcgmasters.net/#cards`. If one is missing, name it and ask what to swap. Read both boxes back and check that each totals 60. Then click **Play**, wait two seconds, and call `look`.
 4. **Setup.** If `view` is `ai`, choose your Active and any Bench Pokémon, with **Done** after each. If it is `human`, ask the player to choose theirs. The site places the Active itself when a side has only one Basic, and it picks who goes first.
 5. Make sure the player can see the browser. If your tools say it is hidden, show it or tell them how.
 6. Tell the player who goes first, both Actives, the hand sizes, and any `mulligans`. Say "Play in the browser, press **End Turn**, then tell me 'Your turn'", and that you will not look at their hand or give advice unless they say "Coach me".
