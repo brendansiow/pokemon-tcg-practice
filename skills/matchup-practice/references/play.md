@@ -27,6 +27,8 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 5. Make sure the player can see the browser. If your tools say it is hidden, show it or tell them how.
 6. Tell the player who goes first, both Actives, the hand sizes, and any `mulligans`. Say "Play in the browser, press **End Turn**, then tell me 'Your turn'", and that you will not look at their hand or give advice unless they say "Coach me".
 
+**Before your first turn,** read the current text of every different card in your deck, if you have not already: `https://limitlesstcg.com/cards/<SET>/<number>`, using the codes in the decklist.
+
 ## The helper
 
 [../scripts/look.js](../scripts/look.js) is one function, called with `{ ai: "player2" }`. It only reads.
@@ -42,7 +44,8 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 | `phase`, `turn`, `turnOf` | `setup`, `playing` or `over`, and whose turn it is |
 | `hand` | Your hand. `playable` cards can be played now. |
 | `prompt` | What the site is asking you to do |
-| `choices` | Cards on offer in a search. The ones not `selectable` are still in the deck, so you can count what is left. |
+| `choices`, `pickUpTo` | Cards you can take in a search, how many, and which are `picked` |
+| `cannotPick` | The other cards in that search, counted. In a deck search this is the rest of your deck, so a missing card is in your Prizes. |
 | `options` | Buttons and attacks: `text`, plus the `selector` and `index` to click |
 | `board` | Both sides in full, `damage` taken, attached cards, discard piles |
 
@@ -59,7 +62,7 @@ Click by card, never by position, because cards move after every play:
 
 Use the browser's click tool with these selectors. If it takes only coordinates, click in a page script: `document.querySelector('…').click()`.
 
-**One click, a short wait, then `look`.** The site often finishes a step by itself, so a second click made on a guess lands on something else:
+**One click, wait a second, then `look`, all in one step if your tools allow.** Decide the next click only after reading it. The site often finishes a step by itself, so a second click made on a guess lands on something else:
 
 - A search closes by itself once the most cards are picked.
 - With one legal target, evolving, attaching and attacking happen on the first click. Clicking that Pokémon again uses its Ability.

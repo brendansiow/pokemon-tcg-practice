@@ -119,9 +119,12 @@ test('lists the cards and options on offer', () => {
 			dom: {
 				'.descriptions .description': [el({ innerText: 'Choose a Pokemon' })],
 				'.modal [data-card-id]': [
-					el({ className: 'card', dataset: { cardId: 'Card-14' } }),
-					el({ className: 'card disabled', dataset: { cardId: 'Card-12' } })
+					el({ className: 'card', dataset: { cardId: 'Card-14' }, closest: () => null }),
+					el({ className: 'card disabled', dataset: { cardId: 'Card-13' }, closest: () => null }),
+					el({ className: 'card disabled', dataset: { cardId: 'Card-13' }, closest: () => null }),
+					el({ className: 'card', dataset: { cardId: 'Card-12' }, closest: (q) => (q === '.card-slot' ? {} : null) })
 				],
+				'.modal .card-slot': [el(), el()],
 				'.attack-choice .option': [el({ innerText: 'Rock Hurl\n20' })]
 			}
 		}),
@@ -129,9 +132,11 @@ test('lists the cards and options on offer', () => {
 	);
 	assert.equal(seen.prompt, 'Choose a Pokemon');
 	assert.deepEqual(seen.choices, [
-		{ id: 'Card-14', name: 'SECRET Deck B', selectable: true, selected: false },
-		{ id: 'Card-12', name: 'Roselia', selectable: false, selected: false }
+		{ id: 'Card-14', name: 'SECRET Deck B', picked: false },
+		{ id: 'Card-12', name: 'Roselia', picked: true }
 	]);
+	assert.equal(seen.pickUpTo, 2);
+	assert.deepEqual(seen.cannotPick, { Hilda: 2 });
 	assert.deepEqual(seen.options, [{ text: 'Rock Hurl 20', selector: '.attack-choice .option', index: 0 }]);
 });
 

@@ -100,13 +100,17 @@
 		...all('.modal .description')
 	].map(text).filter(Boolean);
 	if (prompt.length) seen.prompt = prompt.join(' / ');
-	const choices = all('.modal [data-card-id]').map((e) => ({
+	const inSearch = all('.modal [data-card-id]').map((e) => ({
 		id: e.dataset.cardId,
 		name: find(e.dataset.cardId),
-		selectable: !/\bdisabled\b/.test(e.className),
-		selected: /\bselected\b/.test(e.className)
+		picked: !!e.closest('.card-slot'),
+		blocked: /\bdisabled\b/.test(e.className)
 	}));
-	if (choices.length) seen.choices = choices;
+	if (inSearch.length) {
+		seen.choices = inSearch.filter((c) => !c.blocked).map(({ blocked, ...c }) => c);
+		seen.pickUpTo = all('.modal .card-slot').length || undefined;
+		seen.cannotPick = count(inSearch.filter((c) => c.blocked));
+	}
 	const offered = ['.attack-choice .option', '.btn', '.distribute-btn'].flatMap((selector) =>
 		[...document.querySelectorAll(selector)].map((e, index) => {
 			const target = selector === '.distribute-btn' && e.closest('.battlefield-spot')?.querySelector('[data-card-id]');
