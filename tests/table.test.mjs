@@ -1,0 +1,196 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const source = readFileSync(
+	new URL('../skills/matchup-practice/scripts/table.js', import.meta.url),
+	'utf8'
+);
+
+const card = (id, name, more = {}) => ({ id: `Card-${id}`, name, ...more });
+const mon = (id, name, hp) => card(id, name, { hp, stage: 0 });
+
+/** A game where player1 is the human and player2 is the AI. */
+function game({ view = 'player2', turn = 2, result = '', dom = {}, started = true } = {}) {
+	const state = {
+		activePlayer: view,
+		turnNumber: turn,
+		associations: {
+			'Card-1': { attachedCards: [card(9, 'Fire Energy')], damageCounterCount: 3, specialConditions: ['Burned'], enteredTurn: 0 }
+		},
+		events: [
+			...(turn ? [{ type: 'StartTurnEvent', turn, playerId: view }] : []),
+			{ type: 'AttackEvent', turn, card: mon(1, 'Dreepy', 70), attack: 'Bite' }
+		],
+		player1: {
+			activeSpot: [mon(1, 'Dreepy', 70)],
+			bench: [],
+			hand: [card(2, 'SECRET Boss')],
+			deck: [card(3, 'SECRET Deck A')],
+			prizeCards: [card(4, 'SECRET Prize A')],
+			discard: [card(5, 'Ultra Ball'), card(6, 'Ultra Ball')]
+		},
+		player2: {
+			activeSpot: [mon(11, 'Gible', 70)],
+			bench: [mon(12, 'Roselia', 70)],
+			hand: [card(13, 'Hilda')],
+			deck: [card(14, 'SECRET Deck B')],
+			prizeCards: [card(15, 'SECRET Prize B')],
+			discard: []
+		}
+	};
+	const live = { state, _cardsById: {} };
+	const engine = { _history: started ? [live] : [], _game: live };
+	const el = (props) => ({ innerText: '', className: '', dataset: {}, getClientRects: () => [1], ...props });
+	const nodes = {
+		'.active-you': [
+			el({
+				dataset: { animationPlayerId: view },
+				__reactFiber$x: { memoizedState: null, return: { memoizedState: { memoizedState: [engine], next: null }, return: null } }
+			})
+		],
+		'.hand [data-card-id]': [el({ className: 'card playable', dataset: { cardId: 'Card-13' } })],
+		'.winners-message': result ? [el({ innerText: result })] : [],
+		...dom
+	};
+	return {
+		el,
+		document: {
+			querySelector: (s) => nodes[s]?.[0] ?? null,
+			querySelectorAll: (s) => nodes[s] ?? []
+		}
+	};
+}
+
+const run = (setup, command, options = { ai: 'player2' }) =>
+	new Function('document', `return (${source})`)(setup.document)(command, options);
+
+test('shows the AI its own hand and the public board', () => {
+	const seen = run(game(), 'look');
+	assert.equal(seen.view, 'ai');
+	assert.deepEqual(seen.hand, [{ id: 'Card-13', name: 'Hilda', playable: true }]);
+	assert.equal(seen.board.human.handCount, 1);
+	assert.equal(seen.board.human.active.damage, 30);
+	assert.deepEqual(seen.board.human.active.attached, ['Fire Energy']);
+	assert.deepEqual(seen.board.human.active.conditions, ['Burned']);
+	assert.deepEqual(seen.board.human.discard, { 'Ultra Ball': 2 });
+	assert.equal(seen.board.ai.bench[0].name, 'Roselia');
+	assert.doesNotMatch(JSON.stringify(seen), /SECRET/);
+});
+
+test('hides the hand, prompt and choices while the player is up', () => {
+	const { el } = game();
+	const seen = run(
+		game({
+			view: 'player1',
+			dom: {
+				'.hand [data-card-id]': [el({ dataset: { cardId: 'Card-2' } })],
+				'.descriptions .description': [el({ innerText: 'Discard SECRET Boss' })],
+				'.modal [data-card-id]': [el({ dataset: { cardId: 'Card-3' } })]
+			}
+		}),
+		'look'
+	);
+	assert.equal(seen.view, 'human');
+	assert.equal(seen.hand, undefined);
+	assert.equal(seen.prompt, undefined);
+	assert.equal(seen.choices, undefined);
+	assert.doesNotMatch(JSON.stringify(seen), /SECRET/);
+});
+
+test("hides the player's Pokémon during setup", () => {
+	// The site keeps no history until both sides are ready.
+	const seen = run(game({ turn: 0, started: false }), 'look');
+	assert.equal(seen.phase, 'setup');
+	assert.equal(seen.board.human.active, 'hidden until both sides are ready');
+	assert.doesNotMatch(JSON.stringify(seen), /Dreepy/);
+});
+
+test('lists the cards and options on offer', () => {
+	const { el } = game();
+	const seen = run(
+		game({
+			dom: {
+				'.descriptions .description': [el({ innerText: 'Choose a Pokemon' })],
+				'.modal [data-card-id]': [
+					el({ className: 'card', dataset: { cardId: 'Card-14' } }),
+					el({ className: 'card disabled', dataset: { cardId: 'Card-12' } })
+				],
+				'.attack-choice .option': [el({ innerText: 'Rock Hurl\n20' })]
+			}
+		}),
+		'look'
+	);
+	assert.equal(seen.prompt, 'Choose a Pokemon');
+	assert.deepEqual(seen.choices, [
+		{ id: 'Card-14', name: 'SECRET Deck B', selectable: true, selected: false },
+		{ id: 'Card-12', name: 'Roselia', selectable: false, selected: false }
+	]);
+	assert.deepEqual(seen.options, [{ text: 'Rock Hurl 20', selector: '.attack-choice .option', index: 0 }]);
+});
+
+test('keeps the full record shut until the game is over', () => {
+	assert.throws(() => run(game(), 'record'), /not over/);
+	const full = run(game({ result: 'Player 1 wins' }), 'record');
+	assert.equal(full.result, 'Player 1 wins (human)');
+	assert.deepEqual(full.prizes.human, ['SECRET Prize A']);
+	assert.equal(full.turns.at(-1).turn, 2);
+	assert.deepEqual(full.turns.at(-1).startHands.human, ['SECRET Boss']);
+});
+
+test('files an attack under the turn that made it', () => {
+	const setup = game({ result: 'Player 2 wins' });
+	const engine = setup.document.querySelector('.active-you').__reactFiber$x.return.memoizedState.memoizedState[0];
+	const first = engine._history[0].state;
+	first.turnNumber = 1;
+	first.activePlayer = 'player1';
+	first.events = [{ type: 'StartTurnEvent', turn: 1, playerId: 'player1' }];
+	const dreepy = { ...first.player1.activeSpot[0], owner: 'player1' };
+	const after = {
+		...first,
+		turnNumber: 2,
+		activePlayer: 'player2',
+		player2: { ...first.player2, hand: [...first.player2.hand, card(16, 'Switch')] },
+		events: [
+			...first.events,
+			{ type: 'AttackEvent', turn: 1, attacker: dreepy, attack: 'Bite' },
+			{ type: 'CheckupEvent', turn: 1.5 },
+			{ type: 'StartTurnEvent', turn: 2, playerId: 'player2' },
+			{ type: 'MoveEvent', turn: 2, card: { ...card(16, 'Switch'), owner: 'player2' }, from: 'Deck', to: 'Hand' }
+		]
+	};
+	engine._history.push({ state: after });
+	const { turns } = run(setup, 'record');
+	assert.deepEqual(turns.map((t) => [t.turn, t.player]), [[1, 'human'], [2, 'ai']]);
+	assert.deepEqual(turns[0].startHands, { ai: ['Hilda'], human: ['SECRET Boss'] });
+	assert.match(turns[0].steps.at(-1).events.join(), /Attack .*Dreepy.*Bite/);
+	assert.doesNotMatch(JSON.stringify(turns[1]), /Bite/);
+	assert.deepEqual(turns[1].steps[0].hand, ['Hilda', 'Switch']);
+	assert.equal(turns[0].boardAfter.human.active, 'Dreepy, 70 HP printed, 30 damage [Fire Energy] (Burned)');
+});
+
+test('keeps what happens between turns apart from both players', () => {
+	const setup = game({ result: 'Game drawn' });
+	const engine = setup.document.querySelector('.active-you').__reactFiber$x.return.memoizedState.memoizedState[0];
+	engine._history[0].state.events.push({ type: 'DamageFromEffectEvent', turn: 2.5, amount: 20 });
+	const { turns, result } = run(setup, 'record');
+	assert.equal(result, 'Game drawn');
+	assert.deepEqual(turns.map((t) => t.player), ['ai', 'between turns']);
+});
+
+test('names the Pokémon that each counter button belongs to', () => {
+	const { el } = game();
+	const spot = { querySelector: () => ({ dataset: { cardId: 'Card-12' } }) };
+	const seen = run(
+		game({ dom: { '.distribute-btn': [el({ innerText: '+1', closest: () => spot })] } }),
+		'look'
+	);
+	assert.deepEqual(seen.options, [{ text: '+1', selector: '.distribute-btn', index: 0, on: 'Roselia (Card-12)' }]);
+});
+
+test('says so when the page has changed or the side is missing', () => {
+	assert.throws(() => run({ document: { querySelector: () => null, querySelectorAll: () => [] } }, 'look'), /No game/);
+	const changed = game({ dom: { '.active-you': [game().el({ dataset: { animationPlayerId: 'player2' } })] } });
+	assert.throws(() => run(changed, 'look'), /page may have changed/);
+	assert.throws(() => run(game(), 'look', {}), /player1 or player2/);
+});

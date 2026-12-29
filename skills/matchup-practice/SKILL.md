@@ -1,0 +1,45 @@
+---
+name: matchup-practice
+description: Use when someone wants to practise, playtest or study a Pokémon TCG matchup, play a game against the AI on tcgmasters.net, says they are struggling against a deck, or asks for a turn-by-turn review of a practice game just played there.
+---
+
+# Matchup practice
+
+Study a matchup, play it against the player on tcgmasters.net, then review both sides so they learn from your play as well as their own.
+
+## Steps
+
+1. **Agree the decks.** Take both from the player's request. Ask only if their own deck or the opposing deck is missing. They play Player 1 and you play Player 2 unless they say otherwise.
+2. **Study.** Follow [references/study.md](references/study.md). Read [references/rules.md](references/rules.md) in full. Give the player both lists and a short matchup plan.
+3. **Play.** Follow [references/play.md](references/play.md).
+4. **Review.** When the game ends, follow [references/review.md](references/review.md). Review without being asked.
+5. **Save notes.** Follow "Notes" below, then offer another game.
+
+If they ask for only one part, do only that part. "Again" or "setup again" means the same decks: skip the study and deal a new game.
+
+## Fair play
+
+The player and you share one browser, and the page holds both hands. A practice game is worthless to them if you have seen theirs.
+
+**During a game, read the page only through `look` from `scripts/table.js`.** It leaves out the player's hand, Prizes and deck, and gives you no prompt while their side is showing.
+
+- That rules out screenshots, page text, page trees, "View Hand", the logs and your own scripts that read the page. An attack can flip the board to their hand before your next step, so a view that was safe one click ago may not be now.
+- If `look` fails, stop and tell the player. Do not find another way in.
+- If you see hidden cards anyway, say so at once, name how it happened, and do not use them.
+- Open `record` only when the game is over. It refuses before then.
+
+| Tempting thought | What to do |
+|---|---|
+| "One screenshot is quicker" | Use `look`. It names every card and button. |
+| "It's my turn, so a screenshot is safe" | Attacks and promotions flip the view without warning. Use `look`. |
+| "They said I can look at their hand" | Fine if they want an open-hand game. Say you will play with that knowledge, then do. |
+| "I need their hand to give good advice" | Coach from the board and what a real opponent would know. |
+
+## Notes
+
+Keep notes in `~/.tcg-practice/`, or `./tcg-practice/` if you cannot write there. Tell the player where the first time.
+
+- `matchups/<their-deck>--<your-deck>.md`: both lists, the plan, links and the date studied. Study again if it is over 14 days old or a new set is out. Otherwise reuse it and say so.
+- `player.md`: one line per repeated mistake, with a count and the last date. Read it before a review, and say when an old mistake has stopped.
+
+Leave out names, emails and anything else personal.

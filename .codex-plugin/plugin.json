@@ -1,0 +1,21 @@
+{
+  "name": "tcg-practice",
+  "version": "0.1.0",
+  "description": "Practise Pokémon TCG matchups against the AI on tcgmasters.net, then review both sides turn by turn.",
+  "author": { "name": "brendansiow", "url": "https://github.com/brendansiow" },
+  "homepage": "https://github.com/brendansiow/tcg-matchup-practice",
+  "repository": "https://github.com/brendansiow/tcg-matchup-practice",
+  "license": "MIT",
+  "keywords": ["pokemon-tcg", "playtesting", "matchup", "game-review"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TCG Matchup Practice",
+    "shortDescription": "Practise a matchup, then review it",
+    "longDescription": "Study a Pokémon TCG matchup, play it against the AI on tcgmasters.net, then review both sides turn by turn.",
+    "developerName": "brendansiow",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "I play Dragapult and struggle against Cynthia's Garchomp. Study the matchup, then practise against me."
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tcg-matchup-practice",
+  "interface": { "displayName": "TCG Matchup Practice" },
+  "plugins": [
+    {
+      "name": "tcg-practice",
+      "source": { "source": "url", "url": "https://github.com/brendansiow/tcg-matchup-practice.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

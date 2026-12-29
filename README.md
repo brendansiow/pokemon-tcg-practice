@@ -1,0 +1,50 @@
+# TCG matchup practice
+
+Practise a Pokémon TCG matchup against Claude or Codex, then see what you could have done better.
+
+> I play Andrew Hedrick's Dragapult list and I'm struggling against Cynthia's Garchomp. Study the matchup, then practise against me.
+
+1. **Study.** It finds both decklists, reads every card, and looks up results and public guides online.
+2. **Play.** You play each other on [TCG Masters](https://tcgmasters.net/) in your browser. Say "Your turn" when you finish yours.
+3. **Review.** It goes through every turn, yours and its own, with a better play where there was one.
+
+It doesn't look at your hand during a game. It gives no advice while you play unless you say "Coach me".
+
+## Install
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add brendansiow/tcg-matchup-practice
+```
+
+```bash
+claude plugin install tcg-practice@tcg-matchup-practice
+```
+
+**Codex**
+
+```bash
+codex plugin marketplace add brendansiow/tcg-matchup-practice
+```
+
+```bash
+codex plugin add tcg-practice@tcg-matchup-practice
+```
+
+Start a new session afterwards.
+
+You need a browser the AI can use and you can see: the built-in browser in the Claude or ChatGPT desktop app, the Claude in Chrome extension, or the [Playwright MCP server](https://github.com/microsoft/playwright-mcp).
+
+## Good to know
+
+- Some sites, including Reddit, block automated reading. It tells you which, and you can paste a post in.
+- It reads the game from the TCG Masters page. If that site changes, this may stop working until it is updated.
+- The AI makes mistakes. If a review looks wrong, say so and it checks the record.
+- Matchup notes and your repeated mistakes are saved on your computer, in `~/.tcg-practice/`.
+
+## Development
+
+`node --test` runs the tests. See [docs/design.md](docs/design.md) for how it works.
+
+Not affiliated with The Pokémon Company, Nintendo, TCG Masters, Anthropic or OpenAI.
