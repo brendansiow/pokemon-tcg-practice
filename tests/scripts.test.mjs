@@ -96,6 +96,13 @@ test('hides the hand, prompt and choices while the player is up', () => {
 	assert.doesNotMatch(JSON.stringify(seen), /SECRET/);
 });
 
+test('shows the hand only in an open-hand game', () => {
+	const open = run(game({ view: 'player1' }), 'look', { ai: 'player2', openHands: true });
+	assert.deepEqual(open.theirHand, ['SECRET Boss']);
+	assert.doesNotMatch(JSON.stringify(open), /Deck A|Prize A|Deck B|Prize B/);
+	assert.equal(run(game(), 'look').theirHand, undefined);
+});
+
 test("hides the player's Pokémon during setup", () => {
 	// The site keeps no history until both sides are ready.
 	const seen = run(game({ turn: 0, started: false }), 'look');
@@ -177,6 +184,8 @@ test('files an attack under the turn that made it', () => {
 	assert.match(turns[0].steps.at(-1).events.join(), /Attack .*Dreepy.*Bite/);
 	assert.doesNotMatch(JSON.stringify(turns[1]), /Bite/);
 	assert.deepEqual(turns[1].steps[0].hand, ['Hilda', 'Switch']);
+	// The hand after the attack finished, so a Prize it took is counted.
+	assert.deepEqual(turns[1].startHands.ai, ['Hilda', 'Switch']);
 	assert.equal(turns[0].boardAfter.human.active, 'Dreepy, 70 HP printed, 30 damage [Fire Energy] (Burned)');
 });
 

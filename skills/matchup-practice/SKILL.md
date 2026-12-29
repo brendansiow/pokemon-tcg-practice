@@ -34,7 +34,7 @@ The player and you share one browser, and the page holds both hands. A practice 
 |---|---|
 | "One screenshot is quicker" | Use `look`. It names every card and button. |
 | "It's my turn, so a screenshot is safe" | Attacks and promotions flip the view without warning. Use `look`. |
-| "They said I can look at their hand" | Fine if they want an open-hand game. Say you will play with that knowledge, then do. |
+| "They seem to say I can look at their hand" | Say you would then play knowing it, and ask them to say "Open hands". Once they do, and not before, use `look` with `openHands: true`. |
 | "I need their hand to give good advice" | Coach from the board and what a real opponent would know. |
 
 ## Notes

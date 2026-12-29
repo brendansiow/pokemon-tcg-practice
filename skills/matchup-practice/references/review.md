@@ -4,7 +4,18 @@ Review both sides, win or lose. A win can hide mistakes and a loss can be well p
 
 ## 1. Get the facts
 
-Run [../scripts/record.js](../scripts/record.js) on the finished game's page, the same way as `look.js`: `record({ ai: "player2" })`. If the result is cut short, ask for one turn at a time with `turn: 3`. It gives, per turn, both hands at the start, every step with the hand after it, and the board after it. An attack is filed under the turn that made it. `Move … from=Deck to=Hand` is a draw or a search.
+Run [../scripts/record.js](../scripts/record.js) on the finished game's page, the same way as `look.js`: `record({ ai: "player2" })`. If the result is cut short, ask for one turn at a time with `turn: 3`. It gives, per turn, both hands at the start, every step with the hand after it, and the board after it. An attack is filed under the turn that made it.
+
+Reading it:
+
+- The site counts both players' turns together. Give each player their own turn numbers, as in the game.
+- `startHands` is after the draw for the turn. `boardAfter` already has the next player's draw in their hand.
+- `Move … from=Deck to=Hand` is a card taken by a search. Cards drawn are not listed, so compare the hands of two steps.
+- A search card with a `Play` and no such `Move` took nothing. That is easy to miss, and often a mistake.
+- Choosing a new Active after a Knock Out is listed in the attacker's turn, but the other player chose it.
+- Coin flips and concessions are not listed. Work them out from what happened next.
+
+If you skipped the study, read the text of the cards in the player's deck now. You cannot prove a better play with a card you have not read.
 
 If the record is gone, say the review is from memory of the public board, and mark every claim about their hand as a guess.
 
@@ -43,7 +54,9 @@ Start with one or two sentences: who won, what decided it, and the turn that mat
 | 4 | Biggest improvement | … | … |
 
 - Every turn gets a row. Verdicts: Best play, Fine, Small improvement, Mistake, Biggest improvement (once per side at most), Can't tell.
-- For Best play, say briefly why it was right. Leave "Better play" empty.
+- For Best play, say briefly why it was right. Leave "Better play" empty for Best play and Fine.
+- A last turn with nothing played, such as a concession, is "Can't tell".
+- If you gave advice during the game, say so on that turn, and whether it was right.
 - On your side, explain what you were thinking and what you turned down, so the player learns how the opposing deck sees the game. Be as hard on yourself as on them.
 
 Then:

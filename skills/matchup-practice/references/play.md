@@ -41,7 +41,7 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 
 | Field | Meaning |
 |---|---|
-| `view` | `ai`: you must act. `human`: they must. |
+| `view` | `ai`: you must act. `human`: they must, even if it is still your turn, such as choosing a new Active after a Knock Out. |
 | `phase`, `turn`, `turnOf` | `setup`, `playing` or `over`, and whose turn it is |
 | `hand` | Your hand. `playable` cards can be played now. |
 | `prompt` | What the site is asking you to do |
@@ -67,7 +67,8 @@ Use the browser's click tool with these selectors. If it takes only coordinates,
 
 - A search closes by itself once the most cards are picked.
 - With one legal target, evolving, attaching and attacking happen on the first click. Clicking that Pokémon again uses its Ability.
-- Clicking your Active opens attacks, Abilities and retreat. With only one thing to do, it does it.
+- Clicking a Pokémon opens its attacks, Abilities and retreat. **With only one of these available, it happens at once, and that can be the attack that ends your turn.** Do everything else first.
+- An attack can stop to ask you something, such as "Draw up to 6?". Keep answering until `view` is `human` or `phase` is `over`.
 - Placing counters: each `+1` button names its Pokémon in `on`. **Done** opens when all are placed.
 
 **Undo** is for a wrong click that showed you nothing new. Tell the player when you use it.
@@ -93,7 +94,7 @@ Count turns the way the player does, one each. The site counts both players' tur
 
 Keep a private line per turn on why you chose your main play and what you turned down. The review needs it. Do not tell the player your hand or plan during the game.
 
-**No advice during the game,** so the review covers their own decisions. If they say "Coach me", add up to three points for their next turn from public information only. Stop when they ask.
+**No advice during the game,** so the review covers their own decisions. If they ask for advice, in any words, add up to three points for their next turn, from public information only. "Coach me" means every turn until they say stop. Note what you advised, for the review.
 
 ## Ending
 

@@ -79,7 +79,6 @@
 	const hands = (state) => ({ ai: names(state[ai].hand), human: names(state[human].hand) });
 	const turns = [];
 	let read = 0;
-	let before = null;
 	for (const { state } of history) {
 		const fresh = state.events.slice(read);
 		read = state.events.length;
@@ -90,14 +89,13 @@
 				const started = state.events.find((e) => e.type === 'StartTurnEvent' && e.turn === number);
 				// The site numbers the check between turns 1.5, 2.5 and so on.
 				const player = Number.isInteger(number) ? who(started?.playerId || state.activePlayer) : 'between turns';
-				turn = { turn: number, player, startHands: before || hands(state), steps: [] };
+				turn = { turn: number, player, startHands: hands(state), steps: [] };
 				turns.push(turn);
 			}
 			const events = fresh.filter((e) => (e.turn || 1) === number).filter(useful).map(line);
 			if (events.length) turn.steps.push({ events, hand: hands(state)[turn.player] || undefined });
 			turn.boardAfter = { ai: brief(side(state, ai)), human: brief(side(state, human)) };
 		}
-		before = hands(state);
 	}
 	const played = turns.filter((t) => t.steps.length);
 	const start = (history.find(({ state }) => state[ai].prizeCards.length) || history[0]).state;

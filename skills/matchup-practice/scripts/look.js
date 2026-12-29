@@ -1,5 +1,6 @@
 // Reads the tcgmasters.net board without touching it: a function to call as ({ ai: "player2" }).
 // While the player's side is showing, it never returns their hand, prompt or choices.
+// Only if the player asked for an open-hand game: ({ ai: "player2", openHands: true }) adds theirHand.
 (options = {}) => {
 	const ai = options.ai;
 	if (ai !== 'player1' && ai !== 'player2') throw new Error('Say which side the AI plays: { ai: "player2" }, using player1 or player2.');
@@ -82,6 +83,7 @@
 	if (phase === 'setup') {
 		seen.board.human.active = seen.board.human.bench = 'hidden until both sides are ready';
 	}
+	if (options.openHands) seen.theirHand = names(now[human].hand);
 	if (view === 'human') return seen;
 
 	const playable = new Set(
