@@ -10,23 +10,25 @@ Study a matchup, play it against the player on tcgmasters.net, then review both 
 ## Steps
 
 1. **Agree the decks.** Take both from the player's request. Ask only if their own deck or the opposing deck is missing. They play Player 1 and you play Player 2 unless they say otherwise.
-2. **Study.** Follow [references/study.md](references/study.md). Read [references/rules.md](references/rules.md) in full. Give the player both lists and a short matchup plan.
-3. **Play.** Follow [references/play.md](references/play.md).
+2. **Study.** Follow [references/study.md](references/study.md). Give the player both lists and a short matchup plan.
+3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md).
 4. **Review.** When the game ends, follow [references/review.md](references/review.md). Review without being asked.
 5. **Save notes.** Follow "Notes" below, then offer another game.
 
-If they ask for only one part, do only that part. "Again" or "setup again" means the same decks: skip the study and deal a new game.
+Open each reference when its step starts, not before.
+
+If they ask for only one part, do only that part. If they skip the study, still read the text of the cards in your own deck before your first turn, because you cannot play cards you have not read. "Again" or "setup again" means the same decks: go straight to a new game.
 
 ## Fair play
 
 The player and you share one browser, and the page holds both hands. A practice game is worthless to them if you have seen theirs.
 
-**During a game, read the page only through `look` from `scripts/table.js`.** It leaves out the player's hand, Prizes and deck, and gives you no prompt while their side is showing.
+**During a game, read the page only through [scripts/look.js](scripts/look.js).** It leaves out the player's hand, Prizes and deck, and gives you no prompt while their side is showing.
 
 - That rules out screenshots, page text, page trees, "View Hand", the logs and your own scripts that read the page. An attack can flip the board to their hand before your next step, so a view that was safe one click ago may not be now.
 - If `look` fails, stop and tell the player. Do not find another way in.
 - If you see hidden cards anyway, say so at once, name how it happened, and do not use them.
-- Open `record` only when the game is over. It refuses before then.
+- Open [scripts/record.js](scripts/record.js) only when the game is over. It refuses before then.
 
 | Tempting thought | What to do |
 |---|---|

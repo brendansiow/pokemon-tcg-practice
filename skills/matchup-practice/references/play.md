@@ -8,8 +8,8 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 
 ## Start a game
 
-1. Open `https://tcgmasters.net/` and wait until two decklist boxes show.
-2. Fill the first box with Player 1's list and the second with Player 2's, using the browser's form tools. Sections look like this:
+1. Open `https://tcgmasters.net/` and wait until two decklist boxes show. The first is Player 1's.
+2. Fill both with the browser's form tools. The menu above each box fills it with a featured deck. For any other list, use this shape:
 
    ```
    Pokémon: 19
@@ -22,15 +22,17 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
    3 Fire Energy MEE 10
    ```
 
-3. Read both boxes back and check that each totals 60. Then click **Play**.
-4. Install the helper and call `look`.
+3. Read both boxes back and check that each totals 60. Then click **Play**, wait two seconds, and call `look`.
+4. **Setup.** If `view` is `ai`, choose your Active and any Bench Pokémon, with **Done** after each. If it is `human`, ask the player to choose theirs. The site places the Active itself when a side has only one Basic, and it picks who goes first.
+5. Make sure the player can see the browser. If your tools say it is hidden, show it or tell them how.
+6. Tell the player who goes first, both Actives, the hand sizes, and any `mulligans`. Say "Play in the browser, press **End Turn**, then tell me 'Your turn'", and that you will not look at their hand or give advice unless they say "Coach me".
 
 ## The helper
 
-`scripts/table.js` is one function, `(command, options)`. It only reads.
+`scripts/look.js` is one function, called with `{ ai: "player2" }`. It only reads.
 
-- **Page scripts allowed to keep values** (Claude's browser tools, Playwright): once per page load, run `window.table = <the file's contents>`. After that, call `table("look", { ai: "player2" })`.
-- **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)("look", { ai: "player2" })`.
+- **Page scripts that can keep values** (Claude's browser tools, Playwright): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai: "player2" })`.
+- **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)({ ai: "player2" })`.
 
 `look` returns:
 

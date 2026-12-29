@@ -4,7 +4,7 @@ Review both sides, win or lose. A win can hide mistakes and a loss can be well p
 
 ## 1. Get the facts
 
-Call `table("record", { ai: "player2" })`. For a long game, ask for one turn at a time with `turn: 3`. It gives, per turn, both hands at the start, every step with the hand after it, and the board after it. An attack is filed under the turn that made it. `Move … from=Deck to=Hand` is a draw or a search.
+Run `scripts/record.js` on the finished game's page, the same way as `look.js`: `record({ ai: "player2" })`. If the result is cut short, ask for one turn at a time with `turn: 3`. It gives, per turn, both hands at the start, every step with the hand after it, and the board after it. An attack is filed under the turn that made it. `Move … from=Deck to=Hand` is a draw or a search.
 
 If the record is gone, say the review is from memory of the public board, and mark every claim about their hand as a guess.
 

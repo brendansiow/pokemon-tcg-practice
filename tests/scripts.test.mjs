@@ -2,10 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const source = readFileSync(
-	new URL('../skills/matchup-practice/scripts/table.js', import.meta.url),
-	'utf8'
-);
+const source = (name) =>
+	readFileSync(new URL(`../skills/matchup-practice/scripts/${name}.js`, import.meta.url), 'utf8');
 
 const card = (id, name, more = {}) => ({ id: `Card-${id}`, name, ...more });
 const mon = (id, name, hp) => card(id, name, { hp, stage: 0 });
@@ -62,8 +60,8 @@ function game({ view = 'player2', turn = 2, result = '', dom = {}, started = tru
 	};
 }
 
-const run = (setup, command, options = { ai: 'player2' }) =>
-	new Function('document', `return (${source})`)(setup.document)(command, options);
+const run = (setup, name, options = { ai: 'player2' }) =>
+	new Function('document', `return (${source(name)}\n)`)(setup.document)(options);
 
 test('shows the AI its own hand and the public board', () => {
 	const seen = run(game(), 'look');
@@ -104,6 +102,14 @@ test("hides the player's Pokémon during setup", () => {
 	assert.equal(seen.phase, 'setup');
 	assert.equal(seen.board.human.active, 'hidden until both sides are ready');
 	assert.doesNotMatch(JSON.stringify(seen), /Dreepy/);
+});
+
+test('counts mulligans, which give the other side extra cards', () => {
+	const setup = game();
+	const engine = setup.document.querySelector('.active-you').__reactFiber$x.return.memoizedState.memoizedState[0];
+	engine._game.state.events.push({ type: 'MulliganEvent', turn: 0, playerId: 'player2' });
+	assert.deepEqual(run(setup, 'look').mulligans, { ai: 1, human: 0 });
+	assert.equal(run(game(), 'look').mulligans, undefined);
 });
 
 test('lists the cards and options on offer', () => {
