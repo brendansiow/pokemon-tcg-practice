@@ -11,7 +11,7 @@ Study a matchup, play it against the player on tcgmasters.net, then review both 
 
 1. **Agree the decks.** Take both from the player's request. Ask only if their own deck or the opposing deck is missing.
 2. **Study.** Follow [references/study.md](references/study.md). Give the player both lists and a short matchup plan.
-3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md). Prefer a visible Playwright window with private board reads. Roll for the starting player before dealing each new game, including rematches, unless the player specifies the order.
+3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md). Prefer a visible Playwright window that survives a controller reset. Use [standalone Helium](references/play.md#standalone-helium) on macOS when available. Roll for the starting player before dealing each new game, including rematches, unless the player specifies the order.
 4. **Review.** When the game ends, follow [references/review.md](references/review.md). Review without being asked.
 5. **Save notes.** Follow "Notes" below, then offer another game.
 

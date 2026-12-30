@@ -34,7 +34,7 @@ codex plugin add pokemon-tcg-practice@pokemon-tcg-practice
 
 Start a new session afterwards.
 
-For faster turns, the skill prefers a visible browser window controlled directly by [Playwright](https://playwright.dev/). You play in that same window. A built-in browser or connected extension also works if it can run the private board reader and click without sending back the whole page. Screenshot-based Computer Use can reveal your hand when the turn changes.
+For faster turns, the skill prefers a visible browser window controlled directly by [Playwright](https://playwright.dev/). You play in that same window. On macOS with Helium, the skill opens a separate practice window that stays open if the automation session disconnects. Keep the game tab open until the review is over. A built-in browser or connected extension also works if it can run the private board reader and click without sending back the whole page. Screenshot-based Computer Use can reveal your hand when the turn changes.
 
 ## Good to know
 

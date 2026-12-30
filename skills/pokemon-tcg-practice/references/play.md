@@ -6,9 +6,23 @@ The site is a simulator where one browser plays both sides. It turns the board t
 
 Choose before dealing. Keep the same visible tab, browser session and seat until review. If the player already has a game open, stay on its tab. Respect a requested browser when it supports private play.
 
-1. **Prefer direct Playwright in a visible window.** Use the [Playwright helper](#playwright-controls) with a persistent Node session and a Playwright `Page`. Use the player's preferred browser when possible, including Helium. Launch with `headless: false` if opening a new window. Reuse the same page across turns. This avoids sending a page snapshot or waiting a full second after every move.
+1. **Prefer direct Playwright in a visible window.** Use the [Playwright helper](#playwright-controls) with a persistent Node session and a Playwright `Page`. Use the player's preferred browser when possible. On macOS with Helium installed, use the [standalone window](#standalone-helium) below. Elsewhere prefer a separate visible browser you can reconnect to after an idle reset. Reuse the same page across turns. This avoids sending a page snapshot or waiting a full second after every move.
 2. **Use the embedded browser next**, then a connected browser extension. Each must support running `look.js` and clicking without returning page content. Some tools called Playwright include a page snapshot after every action. Check the tool's output contract before dealing.
 3. **Skip screenshot-based Computer Use for live play.** The board can flip to the player's hand on any click. If all available controls return screenshots, page trees or unfiltered text, stop before dealing and explain that a visible browser with private reads is needed.
+
+## Standalone Helium
+
+On macOS with Playwright and Helium, let the OS own the game window. A browser launched by an idle Node session can close when that session resets. The [Helium launcher](../scripts/helium.mjs) opens a separate temporary profile with a loopback-only connection. Use it only for the match. Keep the game in its original tab. Do not connect to a personal browser profile.
+
+```js
+const { chromium } = await import('playwright');
+const { openHelium, resumeHelium } = await import('/absolute/path/to/scripts/helium.mjs');
+const { page, profile } = await openHelium(chromium); // new table only, already at the deck boxes
+```
+
+Keep the returned profile directory and the assigned AI seat together in the conversation's private game state so you can recover both after an idle reset. Use this window for rematches. A new game needs a new seat assignment and a new board helper.
+
+**If the controller disconnects**, import the modules again and use `const { page } = await resumeHelium(chromium, profile)` with the original directory. Rebind `practiceTable(page, ai)` with the original seat and call `read()` before deciding what to do. A click may have completed during the disconnect. If the original tab is missing or ambiguous, stop and check with the player. Never click Play, refresh or substitute a new deal during recovery. Reconnecting keeps an open game alive through a controller reset. It cannot recover a closed tab.
 
 ## Start a game
 
@@ -19,7 +33,7 @@ Before dealing each game, including a rematch, roll a fair six-sided die once wi
 | 1–3 | Human | AI | `"player2"` |
 | 4–6 | AI | Human | `"player1"` |
 
-1. Open `https://tcgmasters.net/` and wait for two decklist boxes. If the site offers a starting-player choice, select Player 1.
+1. Use the existing setup page or open `https://tcgmasters.net/` once. Wait for two decklist boxes. If the site offers a starting-player choice, select Player 1.
 2. Fill both in the assigned order with the browser's form tools. The menu above each box fills it with a featured deck. For any other list, use this shape:
 
    ```
