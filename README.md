@@ -5,7 +5,7 @@ Practise a Pokémon TCG matchup against Claude or Codex, then see what you could
 > I play Andrew Hedrick's Dragapult list and I'm struggling against Cynthia's Garchomp. Study the matchup, then practise against me.
 
 1. **Study.** It finds both decklists, reads every card, and looks up results and public guides online.
-2. **Play.** You play each other on [TCG Masters](https://tcgmasters.net/) in your browser. Say "Your turn" when you finish yours.
+2. **Play.** You play each other on [TCG Masters](https://tcgmasters.net/) in your browser. A fresh die roll decides who goes first each game, including rematches. You can also request a specific order. Say "Your turn" when you finish yours.
 3. **Review.** It goes through every turn, yours and its own, with a better play where there was one.
 
 It doesn't look at your hand during a game. It gives no advice while you play unless you say "Coach me".

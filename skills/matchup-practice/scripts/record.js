@@ -1,8 +1,8 @@
-// Reads everything that happened in a finished tcgmasters.net game: a function to call as ({ ai: "player2" }).
+// Reads everything that happened in a finished tcgmasters.net game: a function to call as ({ ai }).
 // Add turn: 3 for one turn. It refuses while the game is still going, because it shows both hands.
 (options = {}) => {
 	const ai = options.ai;
-	if (ai !== 'player1' && ai !== 'player2') throw new Error('Say which side the AI plays: { ai: "player2" }, using player1 or player2.');
+	if (ai !== 'player1' && ai !== 'player2') throw new Error('Pass the AI seat assigned before the deal: player1 or player2.');
 	const human = ai === 'player1' ? 'player2' : 'player1';
 	const text = (e) => (e?.innerText || '').replace(/\s+/g, ' ').trim();
 

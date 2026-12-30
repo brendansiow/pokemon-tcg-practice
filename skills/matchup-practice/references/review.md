@@ -4,7 +4,7 @@ Review both sides, win or lose. A win can hide mistakes and a loss can be well p
 
 ## 1. Get the facts
 
-Run [../scripts/record.js](../scripts/record.js) on the finished game's page, the same way as `look.js`: `record({ ai: "player2" })`. If the result is cut short, ask for one turn at a time with `turn: 3`. It gives, per turn, both hands at the start, every step with the hand after it, and the board after it. An attack is filed under the turn that made it.
+Run [../scripts/record.js](../scripts/record.js) on the finished game's page, the same way as `look.js`: `record({ ai })`. Use the same AI seat you passed to `look` for this game, including when you played Player 1. If the result is cut short, ask for one turn at a time with `turn: 3`. It gives, per turn, both hands at the start, every step with the hand after it, and the board after it. An attack is filed under the turn that made it.
 
 Reading it:
 

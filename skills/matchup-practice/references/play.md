@@ -8,8 +8,15 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
 
 ## Start a game
 
-1. Open `https://tcgmasters.net/` and wait until two decklist boxes show. The first is Player 1's.
-2. Fill both with the browser's form tools. The menu above each box fills it with a featured deck. For any other list, use this shape:
+Before dealing each game, including a rematch, roll a fair six-sided die once with a tool, e.g. `node -p "require('node:crypto').randomInt(1, 7)"`. Announce the roll and who starts. If the player requested a specific order or seat, use that instead. Keep the same seats through setup, mulligans, play and review. A repeat roll is valid.
+
+| Roll | Player 1 (first box, goes first) | Player 2 (second box) | Your `ai` value |
+|---|---|---|---|
+| 1–3 | Human | AI | `"player2"` |
+| 4–6 | AI | Human | `"player1"` |
+
+1. Open `https://tcgmasters.net/` and wait for two decklist boxes. If the site offers a starting-player choice, select Player 1.
+2. Fill both in the assigned order with the browser's form tools. The menu above each box fills it with a featured deck. For any other list, use this shape:
 
    ```
    Pokémon: 19
@@ -22,20 +29,20 @@ Use one the player can see and click in: the app's built-in browser, Chrome thro
    3 Fire Energy MEE 10
    ```
 
-3. Check that the site supports every card, at `https://tcgmasters.net/#cards`. If one is missing, name it and ask what to swap. Read both boxes back and check that each totals 60. Then click **Play**, wait two seconds, and call `look`.
-4. **Setup.** If `view` is `ai`, choose your Active and any Bench Pokémon, with **Done** after each. If it is `human`, ask the player to choose theirs. The site places the Active itself when a side has only one Basic, and it picks who goes first.
+3. Check that the site supports every card, at `https://tcgmasters.net/#cards`. If one is missing, name it and ask what to swap. Read both boxes back and verify each 60-card list against its assigned seat. Save your seat as `ai` before the first board read. Then click **Play**, wait two seconds, and call `look`.
+4. **Setup.** If `view` is `ai`, choose your Active and any Bench Pokémon, with **Done** after each. If it is `human`, ask the player to choose theirs. The site places the Active itself when a side has only one Basic. Setup order can differ from turn order. Confirm the starter with `turnOf` once `phase` is `playing`. If the site picked a different starter, report it and follow the board. Never swap the seats or redeal after seeing cards.
 5. Make sure the player can see the browser. If your tools say it is hidden, show it or tell them how.
-6. Tell the player who goes first, both Actives, the hand sizes, and any `mulligans`. Say "Play in the browser, press **End Turn**, then tell me 'Your turn'", and that you will not look at their hand or give advice unless they say "Coach me".
+6. Tell the player who goes first, both Actives, the hand sizes, and any `mulligans`. If you start, play your first turn as soon as setup is complete and you have read your cards. When the player is up, say "Play in the browser, press **End Turn**, then tell me 'Your turn'". Keep their hand private and give advice only if asked.
 
 **Before your first turn,** read the current text of every different card in your deck, if you have not already: `https://limitlesstcg.com/cards/<SET>/<number>`, using the codes in the decklist.
 
 ## The helper
 
-[../scripts/look.js](../scripts/look.js) is one function, called with `{ ai: "player2" }`. It only reads.
+Pass the saved seat to [../scripts/look.js](../scripts/look.js) on every call. In the examples below, `ai` is your seat string for this game. If the script cannot keep variables, substitute the actual quoted seat. If resuming a game, recover the original assignment before reading the board. Ask the player if unsure.
 
-- **Page scripts that can keep values** (Claude's browser tools, Playwright): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai: "player2" })`.
+- **Page scripts that can keep values** (Claude's browser tools, Playwright): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai })`.
   Paste the code as plain text, exactly as it is in the file. Do not encode it (base64 or similar), because one mistyped character breaks it. If it fails, read the file again and paste it again before you give up.
-- **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)({ ai: "player2" })`.
+- **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)({ ai })`.
 
 `look` returns:
 
@@ -66,7 +73,7 @@ Click by card, never by position, because cards move after every play:
 ```js
 document.querySelectorAll('.hand [data-card-id="Card-13"]')[0].click();
 await new Promise((r) => setTimeout(r, 1000));
-look({ ai: "player2" }); // return this
+look({ ai }); // return this
 ```
 
 Do not use a click tool that sends back the page after each click, as Playwright's `browser_click` does. That copy can hold the player's hand. If your page scripts are read-only, as in Codex's built-in browser, click with a locator that returns nothing, then run `look`.
@@ -83,7 +90,7 @@ The site often finishes a step by itself, so a second click made on a guess land
 
 ## The rhythm
 
-1. The player plays and says "Your turn". If `look` says `human`, tell them the site is still waiting for them, and for what the public board shows: a new Active, or **End Turn**.
+1. When `view` is `ai`, go to step 2. When `view` is `human`, wait for the player to say "Your turn" and check again. If `view` is still `human`, tell them the site is still waiting for them, and for what the public board shows: a new Active, or **End Turn**.
 2. Play your whole turn. Play to win: use your study notes, count damage, and think about their best reply before you attack.
 3. After attacking or ending your turn, call `look` once more to confirm.
 4. Reply in this shape:
@@ -98,7 +105,7 @@ The site often finishes a step by itself, so a second click made on a guess land
    | **You** | … | … | … | … |
    | **Me** | … | … | … | … |
 
-Count turns the way the player does, one each. The site counts both players' turns together.
+Count turns separately for each side. After your turn 3, it is their turn 3 if you started or their turn 4 if they started.
 
 Keep a private line per turn on why you chose your main play and what you turned down. The review needs it. Do not tell the player your hand or plan during the game.
 

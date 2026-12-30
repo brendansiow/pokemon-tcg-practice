@@ -8,7 +8,7 @@ const source = (name) =>
 const card = (id, name, more = {}) => ({ id: `Card-${id}`, name, ...more });
 const mon = (id, name, hp) => card(id, name, { hp, stage: 0 });
 
-/** A game where player1 is the human and player2 is the AI. */
+/** The default test seat is player2. Player 1 starts the game. */
 function game({ view = 'player2', turn = 2, result = '', dom = {}, started = true } = {}) {
 	const state = {
 		activePlayer: view,
@@ -94,6 +94,27 @@ test('hides the hand, prompt and choices while the player is up', () => {
 	assert.equal(seen.prompt, undefined);
 	assert.equal(seen.choices, undefined);
 	assert.doesNotMatch(JSON.stringify(seen), /SECRET/);
+});
+
+test('when the AI starts as Player 1, play and review use the same seats', () => {
+	const seat = { ai: 'player1' };
+	const opening = run(game({ view: 'player1', turn: 1 }), 'look', seat);
+	assert.equal(opening.turnOf, 'ai');
+	assert.equal(opening.view, 'ai');
+	assert.deepEqual(opening.hand.map((c) => c.name), ['SECRET Boss']);
+	assert.doesNotMatch(JSON.stringify(opening), /Hilda|Deck A|Deck B|Prize A|Prize B/);
+
+	const reply = run(game({ view: 'player2', turn: 2 }), 'look', seat);
+	assert.equal(reply.turnOf, 'human');
+	assert.equal(reply.view, 'human');
+	assert.equal(reply.hand, undefined);
+	assert.doesNotMatch(JSON.stringify(reply), /Hilda|SECRET/);
+
+	const finished = game({ view: 'player1', turn: 1, result: 'Player 1 wins' });
+	const review = run(finished, 'record', seat);
+	assert.equal(review.result, 'Player 1 wins (ai)');
+	assert.equal(review.turns[0].player, 'ai');
+	assert.deepEqual(review.turns[0].startHands, { ai: ['SECRET Boss'], human: ['Hilda'] });
 });
 
 test('shows the hand only in an open-hand game', () => {

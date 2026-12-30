@@ -9,15 +9,15 @@ Study a matchup, play it against the player on tcgmasters.net, then review both 
 
 ## Steps
 
-1. **Agree the decks.** Take both from the player's request. Ask only if their own deck or the opposing deck is missing. They play Player 1 and you play Player 2 unless they say otherwise.
+1. **Agree the decks.** Take both from the player's request. Ask only if their own deck or the opposing deck is missing.
 2. **Study.** Follow [references/study.md](references/study.md). Give the player both lists and a short matchup plan.
-3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md).
+3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md). Roll for the starting player before dealing each new game, including rematches, unless the player specifies the order.
 4. **Review.** When the game ends, follow [references/review.md](references/review.md). Review without being asked.
 5. **Save notes.** Follow "Notes" below, then offer another game.
 
 Open each reference when its step starts, not before.
 
-If they ask for only one part, do only that part. If they skip the study, still read the text of the cards in your own deck before your first turn, because you cannot play cards you have not read. "Again" or "setup again" means the same decks: go straight to a new game.
+If they ask for only one part, do only that part. If they skip the study, still read the text of the cards in your own deck before your first turn, because you cannot play cards you have not read. "Again" or "setup again" keeps the same decks. Start again at [game setup](references/play.md#start-a-game) with a fresh roll.
 
 ## Fair play
 
