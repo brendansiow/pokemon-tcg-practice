@@ -34,7 +34,7 @@ codex plugin add pokemon-tcg-practice@pokemon-tcg-practice
 
 Start a new session afterwards.
 
-You need a browser the AI can use and you can see: the built-in browser in the Claude or ChatGPT desktop app, the Claude in Chrome extension, or the [Playwright MCP server](https://github.com/microsoft/playwright-mcp).
+For faster turns, the skill prefers a visible browser window controlled directly by [Playwright](https://playwright.dev/). You play in that same window. A built-in browser or connected extension also works if it can run the private board reader and click without sending back the whole page. Screenshot-based Computer Use can reveal your hand when the turn changes.
 
 ## Good to know
 

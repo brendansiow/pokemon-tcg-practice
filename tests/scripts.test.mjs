@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { practiceTable } from '../skills/pokemon-tcg-practice/scripts/playwright.mjs';
 
 const source = (name) =>
 	readFileSync(new URL(`../skills/pokemon-tcg-practice/scripts/${name}.js`, import.meta.url), 'utf8');
@@ -234,4 +235,66 @@ test('says so when the page has changed or the side is missing', () => {
 	const changed = game({ dom: { '.active-you': [game().el({ dataset: { animationPlayerId: 'player2' } })] } });
 	assert.throws(() => run(changed, 'look'), /page may have changed/);
 	assert.throws(() => run(game(), 'look', {}), /player1 or player2/);
+});
+
+test('Playwright clicks once, stops at handoff, and rejects a stale board', async () => {
+	const { el } = game();
+	const opening = game({ dom: { '.btn': [el({ innerText: 'End Turn' })] } });
+	const human = game({ view: 'player1', turn: 3 });
+	let current = opening;
+	let clicks = 0;
+	const page = {
+		evaluate: (script) => new Function('document', `return ${script}`)(current.document),
+		locator(selector) {
+			assert.equal(selector, '.btn');
+			return {
+				nth(index) {
+					assert.equal(index, 0);
+					return {
+						dispatchEvent(event) {
+							assert.equal(event, 'click');
+							clicks++;
+							current = human;
+						}
+					};
+				}
+			};
+		}
+	};
+	const table = practiceTable(page, 'player2');
+	const before = await table.read();
+	const end = before.options[0];
+	await assert.rejects(table.click(before, { zone: '.hand', id: 'Card-2' }), /current board/);
+	const after = await table.click(before, end);
+	assert.equal(after.view, 'human');
+	assert.equal(after.hand, undefined);
+	assert.doesNotMatch(JSON.stringify(after), /SECRET/);
+	await assert.rejects(table.click(after, end), /cannot act/);
+	await assert.rejects(table.click(before, end), /Board changed/);
+	assert.equal(clicks, 1);
+});
+
+test('Playwright waits for a settled update without repeating a card click', async () => {
+	const setup = game({ view: 'player1', turn: 1 });
+	let clicks = 0;
+	let reads = 0;
+	const table = practiceTable({
+		evaluate(script) {
+			const board = new Function('document', `return ${script}`)(setup.document);
+			if (clicks) {
+				reads++;
+				if (reads >= 2) board.prompt = reads === 2 ? 'Resolving' : 'Choose a target';
+			}
+			return board;
+		},
+		locator(selector) {
+			assert.equal(selector, '.hand [data-card-id="Card-2"]');
+			return { dispatchEvent: () => { clicks++; } };
+		}
+	}, 'player1');
+	const board = await table.read();
+	const next = await table.click(board, { zone: '.hand', id: board.hand[0].id });
+	assert.equal(next.prompt, 'Choose a target');
+	assert.equal(clicks, 1);
+	assert.equal(reads, 4);
 });

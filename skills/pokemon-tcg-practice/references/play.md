@@ -4,7 +4,11 @@ The site is a simulator where one browser plays both sides. It turns the board t
 
 ## Which browser
 
-Use one the player can see and click in: the app's built-in browser, Chrome through its extension, or a visible Playwright window. If you have none, say so and stop. Do not play the game in text.
+Choose before dealing. Keep the same visible tab, browser session and seat until review. If the player already has a game open, stay on its tab. Respect a requested browser when it supports private play.
+
+1. **Prefer direct Playwright in a visible window.** Use the [Playwright helper](#playwright-controls) with a persistent Node session and a Playwright `Page`. Use the player's preferred browser when possible, including Helium. Launch with `headless: false` if opening a new window. Reuse the same page across turns. This avoids sending a page snapshot or waiting a full second after every move.
+2. **Use the embedded browser next**, then a connected browser extension. Each must support running `look.js` and clicking without returning page content. Some tools called Playwright include a page snapshot after every action. Check the tool's output contract before dealing.
+3. **Skip screenshot-based Computer Use for live play.** The board can flip to the player's hand on any click. If all available controls return screenshots, page trees or unfiltered text, stop before dealing and explain that a visible browser with private reads is needed.
 
 ## Start a game
 
@@ -29,7 +33,7 @@ Before dealing each game, including a rematch, roll a fair six-sided die once wi
    3 Fire Energy MEE 10
    ```
 
-3. Check that the site supports every card, at `https://tcgmasters.net/#cards`. If one is missing, name it and ask what to swap. Read both boxes back and verify each 60-card list against its assigned seat. Save your seat as `ai` before the first board read. Then click **Play**, wait two seconds, and call `look`.
+3. Check that the site supports every card, at `https://tcgmasters.net/#cards`. If one is missing, name it and ask what to swap. Read both boxes back and verify each 60-card list against its assigned seat. Save your seat as `ai` before the first board read. Then click **Play** without returning the page. Wait for the board to open and call `look`.
 4. **Setup.** If `view` is `ai`, choose your Active and any Bench Pokémon, with **Done** after each. If it is `human`, ask the player to choose theirs. The site places the Active itself when a side has only one Basic. Setup order can differ from turn order. Confirm the starter with `turnOf` once `phase` is `playing`. If the site picked a different starter, report it and follow the board. Never swap the seats or redeal after seeing cards.
 5. Make sure the player can see the browser. If your tools say it is hidden, show it or tell them how.
 6. Tell the player who goes first, both Actives, the hand sizes, and any `mulligans`. If you start, play your first turn as soon as setup is complete and you have read your cards. When the player is up, say "Play in the browser, press **End Turn**, then tell me 'Your turn'". Keep their hand private and give advice only if asked.
@@ -38,9 +42,9 @@ Before dealing each game, including a rematch, roll a fair six-sided die once wi
 
 ## The helper
 
-Pass the saved seat to [../scripts/look.js](../scripts/look.js) on every call. In the examples below, `ai` is your seat string for this game. If the script cannot keep variables, substitute the actual quoted seat. If resuming a game, recover the original assignment before reading the board. Ask the player if unsure.
+The [Playwright helper](#playwright-controls) passes the saved seat to [../scripts/look.js](../scripts/look.js) automatically. For other controls, pass it on every call. In the examples below, `ai` is your seat string for this game. If the script cannot keep variables, substitute the actual quoted seat. If resuming a game, recover the original assignment before reading the board. Ask the player if unsure.
 
-- **Page scripts that can keep values** (Claude's browser tools, Playwright): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai })`.
+- **Page scripts that can keep values** (when available): once per page load, run `window.look = <the file's contents>`. After that, call `look({ ai })`.
   Paste the code as plain text, exactly as it is in the file. Do not encode it (base64 or similar), because one mistyped character breaks it. If it fails, read the file again and paste it again before you give up.
 - **Read-only page scripts** (Codex's built-in browser): read the file from disk in your script tool and pass it with each call, as `(<the file's contents>)({ ai })`.
 
@@ -57,26 +61,46 @@ Pass the saved seat to [../scripts/look.js](../scripts/look.js) on every call. I
 | `options` | Buttons and attacks: `text`, plus the `selector` and `index` to click |
 | `board` | Both sides in full, `damage` taken, attached cards, discard piles |
 
-If it says it cannot read the game, try once in another browser you have. If that fails too, tell the player the site may have changed, and stop.
+If `look` cannot read the game, stop and tell the player. Switching to a new tab would lose the live board.
+
+## Playwright controls
+
+With direct Playwright, keep the game tab as `page` in the same Node session. Load [../scripts/playwright.mjs](../scripts/playwright.mjs) once per game. Use the absolute path in the installed skill and the seat saved before the deal.
+
+```js
+const { practiceTable } = await import('/absolute/path/to/scripts/playwright.mjs');
+const table = practiceTable(page, ai);
+let board = await table.read();
+```
+
+Run `board = await table.read()` when the player hands back control. Keep the full filtered board in the session. Return only the changed fields needed to choose the next move, such as a search prompt and its choices. For each action, choose **one** target from the latest board. The helper checks that the board still matches, clicks once, and returns a filtered update as soon as the state settles or control passes to the player.
+
+- For a button or attack, use the exact option, e.g. `board = await table.click(board, board.options.find(o => o.text === 'End Turn'))` when ending the turn.
+- For a card, use its zone and ID, e.g. `board = await table.click(board, { zone: '.hand', id: card.id })`. Use the zones below, without the card selector.
+- If the board changes before the click or the update times out, read again and reassess. A counter button can register a click without changing the prompt. Never retry a click automatically. Stop on a human prompt or game over. Keep the tab and helper available when handing back control.
 
 ## Clicking
 
-Click by card, never by position, because cards move after every play:
+Use card IDs and the latest options. Cards move after every play:
 
 - In hand: `.hand [data-card-id="Card-13"]`
 - In a search: `.modal [data-card-id="Card-14"]`
 - In play: `.active-you`, `.bench-you`, `.active-opp` or `.bench-opp`, then `[data-card-id="…"]`
 - Buttons and attacks: the option's `selector`, at its `index`
 
-**Click, wait and look in one page script.** Decide the next click only after reading the result:
+For browsers without the Playwright helper, check `view` is `ai` and the game is still live immediately before each click. Click once, then read only through `look`. When possible, combine both in a single function with `before` as the last filtered board and `option` chosen from its options:
 
 ```js
-document.querySelectorAll('.hand [data-card-id="Card-13"]')[0].click();
-await new Promise((r) => setTimeout(r, 1000));
-look({ ai }); // return this
+function clickOption(before, option) {
+    const current = look({ ai });
+    if (current.view !== 'ai' || current.phase === 'over' ||
+        JSON.stringify(current) !== JSON.stringify(before)) return current;
+    document.querySelectorAll(option.selector)[option.index].click();
+    return look({ ai });
+}
 ```
 
-Do not use a click tool that sends back the page after each click, as Playwright's `browser_click` does. That copy can hold the player's hand. If your page scripts are read-only, as in Codex's built-in browser, click with a locator that returns nothing, then run `look`.
+For read-only page scripts, use a locator that returns nothing, then call `look`. Avoid Playwright MCP's `browser_click` when it returns a snapshot. Check for a changed, settled board with short repeated `look` calls for up to three seconds. Stop immediately on handoff or game over. If no change is clear, recheck the board without clicking again.
 
 The site often finishes a step by itself, so a second click made on a guess lands on something else:
 
@@ -92,7 +116,7 @@ The site often finishes a step by itself, so a second click made on a guess land
 
 1. When `view` is `ai`, go to step 2. When `view` is `human`, wait for the player to say "Your turn" and check again. If `view` is still `human`, tell them the site is still waiting for them, and for what the public board shows: a new Active, or **End Turn**.
 2. Play your whole turn. Play to win: use your study notes, count damage, and think about their best reply before you attack.
-3. After attacking or ending your turn, call `look` once more to confirm.
+3. After attacking or ending your turn, confirm the handoff with the helper's returned board or a fresh `look`. Follow any remaining AI prompts first.
 4. Reply in this shape:
 
    **It's your turn 4.** One line if they must act first, such as choosing a new Active.

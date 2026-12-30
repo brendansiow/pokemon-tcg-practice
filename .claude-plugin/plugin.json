@@ -1,6 +1,6 @@
 {
   "name": "pokemon-tcg-practice",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Practise Pokémon TCG matchups against the AI on tcgmasters.net, then review both sides turn by turn.",
   "author": { "name": "brendansiow", "url": "https://github.com/brendansiow" },
   "homepage": "https://github.com/brendansiow/pokemon-tcg-practice",
