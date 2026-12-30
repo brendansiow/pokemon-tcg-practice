@@ -1,4 +1,4 @@
-# TCG matchup practice
+# Pokémon TCG Practice
 
 Practise a Pokémon TCG matchup against Claude or Codex, then see what you could have done better.
 
@@ -15,21 +15,21 @@ It doesn't look at your hand during a game. It gives no advice while you play un
 **Claude Code**
 
 ```bash
-claude plugin marketplace add brendansiow/tcg-matchup-practice
+claude plugin marketplace add brendansiow/pokemon-tcg-practice
 ```
 
 ```bash
-claude plugin install tcg-practice@tcg-matchup-practice
+claude plugin install pokemon-tcg-practice@pokemon-tcg-practice
 ```
 
 **Codex**
 
 ```bash
-codex plugin marketplace add brendansiow/tcg-matchup-practice
+codex plugin marketplace add brendansiow/pokemon-tcg-practice
 ```
 
 ```bash
-codex plugin add tcg-practice@tcg-matchup-practice
+codex plugin add pokemon-tcg-practice@pokemon-tcg-practice
 ```
 
 Start a new session afterwards.

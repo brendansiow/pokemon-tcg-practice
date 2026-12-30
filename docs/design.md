@@ -1,4 +1,4 @@
-# Design: matchup practice
+# Design: Pokémon TCG Practice
 
 **Why:** anyone with Claude or Codex can practise a Pokémon TCG matchup against the AI and learn from both sides of the game, without working out the prompts themselves.
 

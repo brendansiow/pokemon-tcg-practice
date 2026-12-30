@@ -1,9 +1,9 @@
 ---
-name: matchup-practice
+name: pokemon-tcg-practice
 description: Use when someone wants to practise, playtest or study a Pokémon TCG matchup, play a game against the AI on tcgmasters.net, says they are struggling against a deck, or asks for a turn-by-turn review of a practice game just played there.
 ---
 
-# Matchup practice
+# Pokémon TCG Practice
 
 Study a matchup, play it against the player on tcgmasters.net, then review both sides so they learn from your play as well as their own.
 

@@ -1,10 +1,10 @@
 {
-  "name": "tcg-matchup-practice",
+  "name": "pokemon-tcg-practice",
   "description": "Practise Pokémon TCG matchups against the AI.",
   "owner": { "name": "brendansiow", "url": "https://github.com/brendansiow" },
   "plugins": [
     {
-      "name": "tcg-practice",
+      "name": "pokemon-tcg-practice",
       "description": "Study a matchup, play it against the AI on tcgmasters.net, then review both sides turn by turn.",
       "source": "./"
     }

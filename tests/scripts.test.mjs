@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const source = (name) =>
-	readFileSync(new URL(`../skills/matchup-practice/scripts/${name}.js`, import.meta.url), 'utf8');
+	readFileSync(new URL(`../skills/pokemon-tcg-practice/scripts/${name}.js`, import.meta.url), 'utf8');
 
 const card = (id, name, more = {}) => ({ id: `Card-${id}`, name, ...more });
 const mon = (id, name, hp) => card(id, name, { hp, stage: 0 });
