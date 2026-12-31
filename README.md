@@ -1,5 +1,22 @@
 # Pokémon TCG Practice
 
+## Copy this to your agent
+
+> **Copy the text below, replace the two decks with yours, and paste it to your agent.** It sets everything up and starts playing.
+
+```text
+Use the pokemon-tcg-practice skill to study a matchup, play a game with me on tcgmasters.net, then review it.
+I play: <my 60-card list, or a named list>
+Opponent: <opponent deck name, or their 60-card list>
+Before dealing, get browser control working in this order and tell me which you are using:
+1. Playwright MCP in my default browser — ask me to install it and the Playwright Extension if needed.
+2. Your embedded browser.
+3. Computer Use.
+Then set everything up: find both lists, read the cards, look up the matchup, fill in the decks and roll for who goes first. I'll play my turns in the browser and tell you "Your turn" when I've pressed End Turn.
+```
+
+---
+
 Practise a Pokémon TCG matchup against Claude or Codex, then see what you could have done better.
 
 > I play Andrew Hedrick's Dragapult list and I'm struggling against Cynthia's Garchomp. Study the matchup, then practise against me.
@@ -35,21 +52,6 @@ codex plugin add pokemon-tcg-practice@pokemon-tcg-practice
 Start a new session afterwards.
 
 For the smoothest turns, install **Playwright MCP** for your coding agent — it plays in your default browser (install the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-mcp-bridge/mmlmfjhmonkocbjadbfplnigmagldckm) if your browser needs it to connect). If Playwright MCP isn't allowed, the agent falls back to its embedded browser, then to Computer Use or a browser extension. Keep the game tab open until the review is over. Screenshot-based Computer Use can reveal your hand when the turn changes.
-
-## Copy this to your agent
-
-Replace the two decks with yours and paste it in:
-
-```text
-Use the pokemon-tcg-practice skill to study a matchup, play a game with me on tcgmasters.net, then review it.
-I play: <my 60-card list, or a named list>
-Opponent: <opponent deck name, or their 60-card list>
-Before dealing, get browser control working in this order and tell me which you are using:
-1. Playwright MCP in my default browser — ask me to install it and the Playwright Extension if needed.
-2. Your embedded browser.
-3. Computer Use.
-Then set everything up: find both lists, read the cards, look up the matchup, fill in the decks and roll for who goes first. I'll play my turns in the browser and tell you "Your turn" when I've pressed End Turn.
-```
 
 ## Good to know
 
