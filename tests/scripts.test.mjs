@@ -274,6 +274,58 @@ test('Playwright clicks once, stops at handoff, and rejects a stale board', asyn
 	assert.equal(clicks, 1);
 });
 
+test('batch runs clicks in the page and stops at handoff or a bad target', async () => {
+	let board = {
+		view: 'ai',
+		phase: 'playing',
+		board: { ai: { active: null, bench: [] }, human: { active: null, bench: [] } },
+		options: [{ text: 'End Turn', selector: '.btn', index: 0 }],
+		hand: []
+	};
+	const button = { click: () => { board = { ...board, view: 'human', options: [] }; } };
+	const document = {
+		querySelectorAll: (s) => (s === '.btn' ? [button] : []),
+		querySelector: (s) => null
+	};
+	const batch = new Function('document', `return (${source('batch')})`)(document);
+	const look = () => JSON.parse(JSON.stringify(board));
+	const result = await batch(look, { ai: 'player2', steps: [{ selector: '.btn', index: 0, text: 'End Turn' }] });
+	assert.equal(result.completed, 1);
+	assert.equal(result.reason, 'done');
+	assert.equal(result.board.view, 'human');
+
+	const stopped = await batch(look, { ai: 'player2', steps: [{ selector: '.btn', index: 0, text: 'End Turn' }] });
+	assert.equal(stopped.completed, 0);
+	assert.equal(stopped.reason, 'human');
+
+	board = { ...board, view: 'ai', phase: 'playing', options: [] };
+	const missing = await batch(look, { ai: 'player2', steps: [{ zone: '.hand', id: 'Card-9' }] });
+	assert.equal(missing.reason, 'bad target');
+	assert.equal(missing.completed, 0);
+});
+
+test('Playwright run batches clicks until a handoff', async () => {
+	const { el } = game();
+	const opening = game({ dom: { '.btn': [el({ innerText: 'End Turn' })] } });
+	const human = game({ view: 'player1', turn: 3 });
+	let current = opening;
+	let clicks = 0;
+	const page = {
+		evaluate: (script) => new Function('document', `return ${script}`)(current.document),
+		locator: (selector) => ({
+			nth: (index) => ({ dispatchEvent: () => { clicks++; current = human; } })
+		})
+	};
+	const table = practiceTable(page, 'player2');
+	const before = await table.read();
+	const end = before.options[0];
+	const result = await table.run(before, [end, end]);
+	assert.equal(result.completed, 1);
+	assert.equal(result.reason, 'human');
+	assert.equal(clicks, 1);
+	assert.equal(result.board.view, 'human');
+});
+
 test('Playwright waits for a settled update without repeating a card click', async () => {
 	const setup = game({ view: 'player1', turn: 1 });
 	let clicks = 0;

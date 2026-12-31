@@ -52,5 +52,23 @@ export function practiceTable(page, ai) {
 		throw new Error('No stable change confirmed. Read the board before deciding what to do.');
 	}
 
-	return { read, click };
+	// Run a whole list of clicks in one call. Stops at a human prompt, game over, or a failed click.
+	async function run(before, steps) {
+		let board = before || (await read());
+		let completed = 0;
+		for (const target of steps) {
+			if (board.view !== 'ai' || board.phase === 'over') {
+				return { board, completed, stoppedAt: completed, reason: board.phase === 'over' ? 'over' : 'human' };
+			}
+			try {
+				board = await click(board, target);
+			} catch (error) {
+				return { board: await read(), completed, stoppedAt: completed, reason: String(error.message || error) };
+			}
+			completed++;
+		}
+		return { board, completed, stoppedAt: null, reason: 'done' };
+	}
+
+	return { read, click, run };
 }

@@ -82,6 +82,7 @@ Run `board = await table.read()` when the player hands back control. Keep the fu
 - For a button or attack, use the exact option, e.g. `board = await table.click(board, board.options.find(o => o.text === 'End Turn'))` when ending the turn.
 - For a card, use its zone and ID, e.g. `board = await table.click(board, { zone: '.hand', id: card.id })`. Use the zones below, without the card selector.
 - If the board changes before the click or the update times out, read again and reassess. A counter button can register a click without changing the prompt. Never retry a click automatically. Stop on a human prompt or game over. Keep the tab and helper available when handing back control.
+- To play several steps in one call, pass a list: `const r = await table.run(board, steps)`. It returns `{ board, completed, stoppedAt, reason }` (`reason` is `done`, `human`, `over`, or the error from the click it stopped at). Batch the moves that need no new decision between them, then look at `r.board`.
 
 ## Clicking
 
@@ -105,6 +106,16 @@ function clickOption(before, option) {
 ```
 
 With Playwright MCP, run `look.js` and the clicks above through `browser_evaluate`; avoid `browser_snapshot`, `browser_click` or any tool that returns the page, since it can include the player's hand. Check for a changed, settled board with short repeated `look` calls for up to three seconds. Stop immediately on handoff or game over. If no change is clear, recheck the board without clicking again.
+
+Once per page load, keep both scripts on the page (`window.look = <look.js contents>; window.batch = <batch.js contents>`). Then a whole list of steps runs in one `browser_evaluate`:
+
+```js
+await window.batch(window.look, { ai: 'player2', steps: [
+  { zone: '.hand', id: 'Card-42' }, { selector: '.btn', index: 0, text: 'End Turn' }
+] })
+```
+
+It returns `{ board, completed, stoppedAt, reason }` and stops at a human prompt, game over, a stale board, a bad target or a timeout. Only include steps that follow from the current board without a new decision; read the returned `board` before the next batch.
 
 The site often finishes a step by itself, so a second click made on a guess lands on something else:
 
