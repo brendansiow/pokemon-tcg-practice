@@ -34,7 +34,22 @@ codex plugin add pokemon-tcg-practice@pokemon-tcg-practice
 
 Start a new session afterwards.
 
-For faster turns, the skill prefers a visible browser window controlled directly by [Playwright](https://playwright.dev/). You play in that same window. On macOS with Helium, the skill opens a separate practice window that stays open if the automation session disconnects. Keep the game tab open until the review is over. A built-in browser or connected extension also works if it can run the private board reader and click without sending back the whole page. Screenshot-based Computer Use can reveal your hand when the turn changes.
+For the smoothest turns, install **Playwright MCP** for your coding agent — it plays in your default browser (install the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-mcp-bridge/mmlmfjhmonkocbjadbfplnigmagldckm) if your browser needs it to connect). If Playwright MCP isn't allowed, the agent falls back to its embedded browser, then to Computer Use or a browser extension. Keep the game tab open until the review is over. Screenshot-based Computer Use can reveal your hand when the turn changes.
+
+## Copy this to your agent
+
+Replace the two decks with yours and paste it in:
+
+```text
+Use the pokemon-tcg-practice skill to study a matchup, play a game with me on tcgmasters.net, then review it.
+I play: <my 60-card list, or a named list>
+Opponent: <opponent deck name, or their 60-card list>
+Before dealing, get browser control working in this order and tell me which you are using:
+1. Playwright MCP in my default browser — ask me to install it and the Playwright Extension if needed.
+2. Your embedded browser.
+3. Computer Use.
+Then set everything up: find both lists, read the cards, look up the matchup, fill in the decks and roll for who goes first. I'll play my turns in the browser and tell you "Your turn" when I've pressed End Turn.
+```
 
 ## Good to know
 

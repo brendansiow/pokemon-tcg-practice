@@ -11,7 +11,7 @@ Study a matchup, play it against the player on tcgmasters.net, then review both 
 
 1. **Agree the decks.** Take both from the player's request. Ask only if their own deck or the opposing deck is missing.
 2. **Study.** Follow [references/study.md](references/study.md). Give the player both lists and a short matchup plan.
-3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md). Prefer a visible Playwright window that survives a controller reset. Use [standalone Helium](references/play.md#standalone-helium) on macOS when available. Roll for the starting player before dealing each new game, including rematches, unless the player specifies the order.
+3. **Play.** Read [references/rules.md](references/rules.md), then follow [references/play.md](references/play.md). Ask the player to install Playwright MCP and use their default browser; fall back to the embedded browser, then Computer Use. Roll for the starting player before dealing each new game, including rematches, unless the player specifies the order.
 4. **Review.** When the game ends, follow [references/review.md](references/review.md). Review without being asked.
 5. **Save notes.** Follow "Notes" below, then offer another game.
 
@@ -21,11 +21,12 @@ If they ask for only one part, do only that part. If they skip the study, still 
 
 ## Fair play
 
-Both hands live on the same page. Choose a browser that lets the player click in the same tab and returns only the filtered board to you.
+Both hands live on the same page. Choose the browser in the order in [play.md](references/play.md#which-browser): Playwright MCP in the player's default browser, then the embedded browser, then Computer Use. Prefer a setup where the player clicks in the same tab and only the filtered board comes back to you.
 
 **During a game, read the page only through [scripts/look.js](scripts/look.js).** It leaves out the player's hand, Prizes and deck, and gives you no prompt while their side is showing.
 
 - That rules out screenshots, page text, page trees and click tools that return them, "View Hand", the logs and your own scripts that read the page. An attack can flip the board to their hand before your next step, so a view that was safe one click ago may not be now.
+- If only Computer Use is left, use it to click and follow the board; if a screenshot shows the player's hand, say so at once and do not use what you saw.
 - If `look` fails during a game, stop and tell the player. Keep their tab open. Never reload or redeal to switch browsers.
 - If you see hidden cards anyway, say so at once, name how it happened, and do not use them.
 - Open [scripts/record.js](scripts/record.js) only when the game is over. It refuses before then.
