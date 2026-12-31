@@ -16,7 +16,7 @@ Then set everything up: find both lists, read the cards, look up the matchup, fi
 
 ---
 
-Practise a Pokémon TCG matchup against Claude or Codex, then see what you could have done better.
+Practise a Pokémon TCG matchup against Claude, Codex, ChatGPT or any agent that can drive a browser, then see what you could have done better.
 
 > I play Andrew Hedrick's Dragapult list and I'm struggling against Cynthia's Garchomp. Study the matchup, then practise against me.
 
@@ -50,7 +50,7 @@ codex plugin add pokemon-tcg-practice@pokemon-tcg-practice
 
 Start a new session afterwards.
 
-For the smoothest turns, install **Playwright MCP** for your coding agent — it plays in your default browser (install the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-mcp-bridge/mmlmfjhmonkocbjadbfplnigmagldckm) if your browser needs it to connect). If Playwright MCP isn't allowed, the agent falls back to its embedded browser, then to Computer Use or a browser extension. Keep the game tab open until the review is over. Screenshot-based Computer Use can reveal your hand when the turn changes.
+For the smoothest turns, install **Playwright MCP** for your agent — it plays in your default browser (install the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-mcp-bridge/mmlmfjhmonkocbjadbfplnigmagldckm) if your browser needs it to connect). If Playwright MCP isn't allowed, the agent falls back to its embedded browser, then to Computer Use or a browser extension. Keep the game tab open until the review is over. Screenshot-based Computer Use can reveal your hand when the turn changes.
 
 ## Good to know
 
