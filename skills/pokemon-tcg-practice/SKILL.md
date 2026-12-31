@@ -19,6 +19,14 @@ Open each reference when its step starts, not before.
 
 If they ask for only one part, do only that part. If they skip the study, still read the text of the cards in your own deck before your first turn, because you cannot play cards you have not read. "Again" or "setup again" keeps the same decks. Start again at [game setup](references/play.md#start-a-game) with a fresh roll.
 
+## Model and effort
+
+The skill works on any model. Study and Review reward the strongest model or the highest reasoning effort; Play rewards speed.
+
+- If the player's agent can switch model or reasoning effort mid-session (most can, e.g. `/model` or an effort setting), suggest the strongest setting for Study and Review and a faster or lower-effort setting for Play. Do not switch without telling them; the game stays in the same tab through a switch.
+- If it cannot switch, or the player does not want to, still plan each turn once: read the board once, decide the whole turn, then run every step that needs no new decision as one batch (see [play.md](references/play.md#the-rhythm)). Only stop to think again when a real choice comes up — a search, a coin flip, a Knock Out target.
+- Keep the study notes and your per-turn lines in `~/.tcg-practice/` so a later session (or a different model) can pick the matchup back up.
+
 ## Fair play
 
 Both hands live on the same page. Choose the browser in the order in [play.md](references/play.md#which-browser): Playwright MCP in the player's default browser, then the embedded browser, then Computer Use. Prefer a setup where the player clicks in the same tab and only the filtered board comes back to you.

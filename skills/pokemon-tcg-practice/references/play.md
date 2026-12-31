@@ -130,7 +130,7 @@ The site often finishes a step by itself, so a second click made on a guess land
 ## The rhythm
 
 1. When `view` is `ai`, go to step 2. When `view` is `human`, wait for the player to say "Your turn" and check again. If `view` is still `human`, tell them the site is still waiting for them, and for what the public board shows: a new Active, or **End Turn**.
-2. Play your whole turn. Play to win: use your study notes, count damage, and think about their best reply before you attack.
+2. Play your whole turn. Plan it once from the first `look`, then run every step that needs no new decision as one batch (see [Clicking](#clicking)). Only plan again when a real choice comes up. Play to win: use your study notes, count damage, and think about their best reply before you attack.
 3. After attacking or ending your turn, confirm the handoff with the helper's returned board or a fresh `look`. Follow any remaining AI prompts first.
 4. Reply in this shape:
 
