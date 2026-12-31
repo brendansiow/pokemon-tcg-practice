@@ -2,16 +2,15 @@
 
 ## Copy this to your agent
 
-> **Copy the text below, replace the two decks with yours, and paste it to your agent.** It sets everything up and starts playing.
+> **Copy the text below and paste it to your agent as is.** It gets set up, then asks you for your deck and the opponent's deck.
 
 ```text
 Use the pokemon-tcg-practice skill to study a matchup, play a game with me on tcgmasters.net, then review it.
-I play: <my 60-card list, or a named list>
-Opponent: <opponent deck name, or their 60-card list>
 Before dealing, get browser control working in this order and tell me which you are using:
 1. Playwright MCP in my default browser — ask me to install it and the Playwright Extension if needed.
 2. Your embedded browser.
 3. Computer Use.
+Once browser control is ready, ask me for my deck and the opponent's deck (or tell me what to send you).
 Then set everything up: find both lists, read the cards, look up the matchup, fill in the decks and roll for who goes first. I'll play my turns in the browser and tell you "Your turn" when I've pressed End Turn.
 ```
 
