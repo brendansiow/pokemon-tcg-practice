@@ -21,7 +21,7 @@ Card text beats these rules. When unsure, check the official rulebook at pokemon
 ## Energy and attack costs
 
 - **Colourless `{C}` in an attack or retreat cost can be paid by any Energy.** A coloured symbol (`{F}`, `{D}`, `{P}`, …) needs an Energy that provides that type.
-- Each attached basic Energy provides 1 unit of its own type and also counts as Colourless. So two Psychic Energy pay `{C}{C}` or a `{P}` plus `{C}` cost, but they cannot pay a `{D}{D}` or `{P}{P}` cost.
+- Each attached basic Energy provides 1 unit of its own type and also counts as Colourless. So two Psychic Energy pay `{C}{C}`, `{P}{C}` or `{P}{P}`, but they cannot pay a `{D}{D}` cost, or the `{F}` in a `{F}{C}` cost.
 - Check the text of each Special Energy for what it provides; do not assume its name is its type.
 - Retreating discards the Energy used to pay the retreat cost.
 
